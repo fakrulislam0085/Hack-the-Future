@@ -1,5 +1,5 @@
 # Strategy · Hack the Future · Robotics & Physical AI (19 Dec 2026)
-Team: Arif (pitch), Fazil Sathar, [FILL: third member]. Uluhan is not coming.
+Team of 4: Arif (pitch), Hamid, Shayaan, Fazil Sathar (new to the team). Uluhan is not coming.
 Stack: [decided from the brief at kick-off; no default]
 
 ## Before the day
@@ -29,8 +29,9 @@ Note: the afternoon is only 3 hours. Solo builds + compare + merge (our usual fl
 | Part | Who |
 |---|---|
 | Pitch (midday + final) | Arif |
+| [FILL at kick-off] | Hamid |
+| [FILL at kick-off] | Shayaan |
 | [FILL at kick-off] | Fazil |
-| [FILL at kick-off] | [third member] |
 
 ## The one-line idea
 [FILL at kick-off]

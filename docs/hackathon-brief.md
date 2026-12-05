@@ -88,7 +88,7 @@ Removed from the README on 24 Nov 2026 (commit "README: drop the eight tracks"),
 | [FILL when the criteria are out] | | |
 
 ## Questions to ask the organisers early (hello@kakashi.ventures)
-1. Can a team of 3 apply together? Do all three apply separately with the same team name?
+1. Can a team of 4 apply together? Do all four apply separately with the same team name?
 2. Are the 19 Dec rules on IP and the award (Option A / B, right of first refusal) the same as 14 Nov? With a €500 pool, what does the winner give up?
 3. Is there hardware on site (robot arms, cameras)? Which ones? Can we bring our own?
 4. Which tracks are open, and when do the data, benchmarks and papers arrive?
