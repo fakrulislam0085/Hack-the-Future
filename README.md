@@ -1,35 +1,37 @@
-# Wiggle Room
-**How close is your robot program to a crash?**
+# Preflight
+**Safe or not, and why, before the robot moves.**
 
 Hack the Future · Robotics & Physical AI, OGR Torino, 19 December 2026. Track: Checking the plan.
 Team Token Mafia: Fakrul Islam, Hamid Sajjadi, Shayaan Raza Khan, Fazil Sathar.
 
-Before an arm moves, a check can say "safe". But it only knows the cell as it was drawn. Wiggle Room tests a robot program hundreds of times in simulation, each time with a small real-life mistake, and tells the person beside the arm how much can go wrong: *"Safe, if the box stays within 1.5 cm. Check the box first."*
+A robot arm is about to move next to a person. The plan can come from a colleague, an old program or an AI model. Preflight plays the whole plan in simulation first, says in one sentence what is wrong, looks for a safer path and waits for a yes.
 
-## What is here
-| | |
-|---|---|
-| [drafts/wiggleroom-test-video.mp4](drafts/wiggleroom-test-video.mp4) | The 30-second idea video |
-| [drafts/abstract-wiggleroom-FINAL.txt](drafts/abstract-wiggleroom-FINAL.txt) | The abstract |
-| [drafts/abstract-wiggleroom.md](drafts/abstract-wiggleroom.md) | Where every number comes from, and the limits |
-| [drafts/sim-kit/](drafts/sim-kit/) | The test, and our helpers for KUKA's simulator |
-| [drafts/wiggleroom-test-video/](drafts/wiggleroom-test-video/) | Source of the video |
-| [docs/hackathon-brief.md](docs/hackathon-brief.md) | Rules, criteria and deadlines of the event |
+![Preflight says not safe: the plan passes 4 cm from the hand](docs/preflight-screen.png)
 
-## Run the test
+## Start it
+With [uv](https://docs.astral.sh/uv/) installed:
 ```
-cd drafts/sim-kit
-python -m venv .venv
-.venv\Scripts\pip install mujoco numpy
-.venv\Scripts\python margin_test.py iisy11.urdf example\kuka_main_run.csv
+cd builds/arif/preflight
+uv run --with mujoco --with numpy python server.py
 ```
+It opens http://localhost:8010. The first start needs internet, then it works offline. **With a webcam:** open http://localhost:8010/camera.html, and the hand on the screen follows yours ([how to set it up](builds/arif/preflight/README.md#find-the-hand-with-a-camera-new-optional)). More ways to start it, and all the rules: [builds/arif/preflight](builds/arif/preflight/).
 
-## What works today, and what does not yet
-- **Works:** one KUKA program, checked 300 times with a box in slightly wrong places. Up to 5 cm off, 87 of 300 runs crash. It stays clear up to 1.5 cm.
-- **Not built yet:** checking again automatically when the program changes, the saved record, other kinds of mistakes (a longer part, a person closer), and a screen.
-- **Invented for the demo:** the box, where it stands and the size of the mistakes.
-- **Model:** the movement was recorded from KUKA's simulator (an LBR iisy 6 cell); the check uses the open LBR iisy 11 model. The outer shapes of the two arms were not compared.
-- It works next to the robot's own safety system and does not replace it.
+## Test score
+`python test_plans.py`: **9 of 10 right.** 4 of 5 faults caught, 1 missed, 0 false alarms. We wrote the plans and the expected answers ourselves. The one it missed has an object nobody told Preflight about.
+
+## What works, and what does not yet
+- **Works in simulation:** the check, the safer path, the yes, the 10 test plans and the saved checks.
+- **New, early:** the camera page. Tested with a photo of a hand in a test video. It finds one hand, never an object.
+- **Fixed rules decide.** On the camera page, an AI model finds where the hand is. No AI model decides what is safe or writes the sentences.
+- **Our examples:** the object, the plans, and the 20 cm and 0.25 m/s rule. That rule is not a safety standard.
+- **Not yet:** it has never controlled a real arm, and no user has confirmed they want it. For the KUKA arm in the room (LBR iisy 6) we wrote the path as [points to type in by hand](docs/robot-points.pdf).
+- It doesn't replace the robot's own safety system or emergency stop.
+
+## How we got here
+We started the day with Wiggle Room: how far can a box move before a robot program crashes? After talking to the jury we changed to Preflight, in the same track. The first idea is still in [drafts/sim-kit](drafts/sim-kit/) and [drafts/wiggleroom-test-video](drafts/wiggleroom-test-video/). Its simulator helpers, test and first video were made the night before and the morning of the event. Preflight was built during the event.
 
 ## Made with
-Claude (code and text) and Kokoro (voice). MuJoCo, NumPy, three.js, GSAP, HyperFrames. Robot model: [kuka_robot_descriptions](https://github.com/kroshu/kuka_robot_descriptions), Apache-2.0. The simulator helpers, the test and the first version of the video were made the night before and the morning of the event. We are not partners of KUKA.
+Claude (code and text) and Kokoro (voice in the idea video). MuJoCo, NumPy, three.js, MediaPipe (finds the hand), GSAP, HyperFrames. Robot model: [kuka_robot_descriptions](https://github.com/kroshu/kuka_robot_descriptions), Apache-2.0. We are not partners of KUKA.
+
+## Licence
+Our own code and text: [MIT](LICENSE). The robot model and MediaPipe are Apache-2.0, and the fonts are under the SIL Open Font License; they keep their own licences.

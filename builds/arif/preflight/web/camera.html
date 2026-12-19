@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob:"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preflight</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Z;src:url(assets/fonts/ZalandoSansExpanded.ttf);font-weight:800}
+@font-face{font-family:I;src:url(assets/fonts/InterTight.ttf);font-weight:500}
+@font-face{font-family:M;src:url(assets/fonts/SourceCodePro.ttf);font-weight:500}
+:root{--mint:#b7efe3;--red:#ff5563;--grey:#a6a6a6;--line:#383838}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#000;color:#fff;font:500 18px/1.4 I,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas.drag{cursor:grabbing}canvas:focus-visible{outline:3px solid var(--mint);outline-offset:-4px}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#000 0,rgba(0,0,0,.86) 27%,rgba(0,0,0,0) 46%)}
+#panel{position:fixed;left:0;top:0;bottom:0;width:clamp(330px,33vw,540px);padding:clamp(20px,3.4vh,40px) clamp(22px,2.6vw,48px);display:flex;flex-direction:column;overflow:auto}
+h1{font:800 20px/1 Z,sans-serif;margin:0 0 18px;text-transform:uppercase}
+label{color:var(--grey);font-size:15px;display:block;margin-bottom:6px}
+select,button{font:500 17px/1.2 I,sans-serif;color:#fff;background:#161616;border:1px solid var(--line);min-height:44px;padding:0 14px}select{width:100%}button{cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:#8a8a8a}:focus-visible{outline:3px solid var(--mint);outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+#verdict{font:800 clamp(34px,3.7vw,62px)/1.04 Z,sans-serif;text-transform:uppercase;margin:clamp(18px,4vh,40px) 0 12px;letter-spacing:-.01em;overflow-wrap:break-word}
+.bad{color:var(--red)}.ok{color:var(--mint)}
+#why{font-size:clamp(19px,1.6vw,26px);line-height:1.3;min-height:2.6em}#why p{margin:0 0 4px}
+#list{list-style:none;padding:0;margin:14px 0 20px;font-size:19px}#list li{display:flex;gap:12px;align-items:center;padding:5px 0}#list svg{width:22px;height:22px;flex:none}#list small{margin-left:auto;color:var(--grey);font:500 15px M,monospace}
+#main{font:800 clamp(18px,1.5vw,25px)/1 Z,sans-serif;text-transform:uppercase;background:var(--mint);color:#000;border:0;min-height:66px;width:100%}#main:hover:not(:disabled){background:#d8fff5}
+.row{display:flex;gap:10px;margin-top:10px}.row button{flex:1;font-size:16px}
+#foot{margin-top:auto;padding-top:18px;color:var(--grey);font-size:14px;line-height:1.4}
+.tag{position:fixed;pointer-events:none;font:500 15px/1.2 M,monospace;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;color:var(--mint);text-shadow:0 0 6px #000}
+#cm{font:800 clamp(24px,2.6vw,44px)/1 Z,sans-serif;text-transform:none;letter-spacing:0}
+dialog{background:#0c0c0c;color:#fff;border:1px solid #555;width:min(980px,94vw);max-height:90vh;padding:28px 32px}dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog h2{font:800 34px/1.1 Z,sans-serif;margin:0 0 8px}dialog p{margin:0 0 16px;color:#d0d0d0}table{width:100%;border-collapse:collapse;font-size:16px}td,th{text-align:left;padding:7px 10px 7px 0;border-top:1px solid var(--line);vertical-align:top}th{color:var(--grey);font-weight:500;border:0}
+dialog form{margin-top:18px}
+#panel{scrollbar-width:thin;scrollbar-color:#444 #000}[hidden]{display:none!important}
+#camBox{position:fixed;right:24px;top:24px;width:340px;background:#0c0c0c;border:1px solid #555;padding:12px;font-size:15px}#camBox.big{inset:3vh 4vw;width:auto;z-index:5;display:flex;flex-direction:column;align-items:center}
+#camBox canvas{position:static;width:100%;height:auto;display:block;cursor:default;background:#000}#camBox.big canvas{width:auto;max-width:100%;max-height:calc(94vh - 220px);cursor:crosshair}#camBox video{display:none}#camMsg{margin:8px 0;min-height:1.4em}#camBox.big #camMsg{font-size:26px}#camBox .row{width:100%;margin-top:0}#camBox[hidden]{display:none}
+</style></head><body data-camera="1">
+<canvas id="c" tabindex="0" aria-label="Robot table seen from above the person. Drag the hand, or use the arrow keys."></canvas><div id="shade"></div>
+<div class="tag" id="tHand">Your hand: drag me</div><div class="tag" id="tObj" hidden>Object</div><div class="tag" id="cm" hidden></div>
+<main id="panel"><h1>Preflight</h1>
+<label for="plan">Plan for the robot</label><select id="plan"></select>
+<div aria-live="polite"><div id="verdict"></div><div id="why"></div></div><ul id="list"></ul>
+<button id="main"></button><div class="row"><button id="obj">Add an object</button><button id="again">Start again</button></div><div class="row"><button id="tests">Run the 10 test plans</button><button id="log">Saved checks</button></div><div class="row"><button id="camBtn">Find my hand with a camera</button></div>
+<div id="foot">Simulation. KUKA LBR iisy 11 model. The object and the 20 cm rule are our examples. It doesn't replace the robot's own safety system.</div></main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><p id="dp"></p><div id="db"></div><form method="dialog"><button>Close</button></form></dialog>
+<div id="camBox" hidden><video id="camV" playsinline muted></video><canvas id="camC"></canvas><div id="camMsg" aria-live="polite"></div><select id="camSel" aria-label="Camera"></select><div class="row" style="margin-top:8px"><button id="camSet">Set the 4 corners</button><button id="camOff">Turn off</button></div></div>
+<script src="app-camera.js"></script></body></html>

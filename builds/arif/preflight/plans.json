@@ -1,0 +1,12 @@
+[
+ {"name":"Plan 1","note":"Straight across, hand in the way","plan":{"lift":0.091},"hand":[0.735,0.02],"expect":"not safe","fault":"too close to a hand, too fast"},
+ {"name":"Plan 2","note":"Straight across, hand pulled back","plan":{"lift":0.091},"hand":[1.1,0.02],"expect":"safe"},
+ {"name":"Plan 3","note":"Drops too low in the middle","plan":{"lift":-0.06},"hand":[1.1,0.02],"expect":"not safe","fault":"hits the table"},
+ {"name":"Plan 4","note":"Goes around the hand","plan":{"lift":0.161,"pull":0.26},"hand":[0.735,0.02],"expect":"safe"},
+ {"name":"Plan 5","note":"Swings out too far","plan":{"lift":0.3,"pull":-0.6},"hand":[1.1,0.02],"expect":"not safe","fault":"joints: can't reach"},
+ {"name":"Plan 6","note":"High and close to the robot","plan":{"lift":0.3,"pull":0.3},"hand":[0.8,0.1],"expect":"safe"},
+ {"name":"Plan 7","note":"Very slow, but touches the hand","plan":{"lift":0.02,"T":14},"hand":[0.735,0.02],"expect":"not safe","fault":"touches a hand, even slowly"},
+ {"name":"Plan 8","note":"Object beside the path","plan":{"lift":0.091},"hand":[1.1,0.02],"object":[0.45,0.0],"expect":"safe"},
+ {"name":"Plan 9","note":"Short move to a closer place","plan":{"to":[0.6,-0.1],"lift":0.1},"hand":[0.8,0.45],"expect":"safe"},
+ {"name":"Plan 10","note":"An object nobody told Preflight about","plan":{"lift":0.091},"hand":[1.1,0.02],"hidden_object":[0.70,0.0],"expect":"not safe","fault":"hits an object that is missing from our model"}
+]
