@@ -10,3 +10,9 @@ state/
 *.log
 # private: it profiles the judges
 docs/research.md
+# KUKA files: big, and not ours to publish
+assets/kuka/
+**/.hyperframes/
+drafts/*/renders/
+# team only (in Drive): our strategy, and KVA's material, which is for the hackathon only
+docs/kva-track-material.md

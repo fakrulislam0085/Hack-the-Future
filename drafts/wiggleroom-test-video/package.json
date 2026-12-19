@@ -1,0 +1,1 @@
+{"type":"module","private":true,"name":"wiggleroom-test-video","dependencies":{"esbuild":"^0.28.2","gsap":"^3.14.2","three":"^0.187.0"}}
