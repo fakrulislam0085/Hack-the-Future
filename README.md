@@ -21,7 +21,7 @@ It opens http://localhost:8010. The first start needs internet, then it works of
 
 ## What works, and what does not yet
 - **Works in simulation:** the check, the safer path, the yes, the 10 test plans and the saved checks.
-- **New, early:** the camera page. Tested with a photo of a hand in a test video. It finds one hand, never an object.
+- **New, early:** the camera page. We tried it today with a phone as the webcam and a real hand. It finds one hand, never an object.
 - **Fixed rules decide.** On the camera page, an AI model finds where the hand is. No AI model decides what is safe or writes the sentences.
 - **Our examples:** the object, the plans, and the 20 cm and 0.25 m/s rule. That rule is not a safety standard.
 - **Not yet:** it has never controlled a real arm, and no user has confirmed they want it. For the KUKA arm in the room (LBR iisy 6) we wrote the path as [points to type in by hand](docs/robot-points.pdf).
