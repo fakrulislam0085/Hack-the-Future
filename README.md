@@ -28,7 +28,7 @@ It opens http://localhost:8010. The first start needs internet, then it works of
 - It doesn't replace the robot's own safety system or emergency stop.
 
 ## How we got here
-We started the day with Wiggle Room: how far can a box move before a robot program crashes? After talking to the jury we changed to Preflight, in the same track. The first idea is still in [drafts/sim-kit](drafts/sim-kit/) and [drafts/wiggleroom-test-video](drafts/wiggleroom-test-video/). Its simulator helpers, test and first video were made the night before and the morning of the event. Preflight was built during the event.
+We started the day with Wiggle Room: how far can a box move before a robot program crashes? After talking to the jury we changed to Preflight, in the same track. This repository now holds only Preflight, which was built during the event. The first idea, with the simulator helpers, test and video we made the night before and that morning, is in [an earlier version](https://github.com/fakrulislam0085/Hack-the-Future/tree/7847b45).
 
 ## Made with
 Claude (code and text) and Kokoro (voice in the idea video). MuJoCo, NumPy, three.js, MediaPipe (finds the hand), GSAP, HyperFrames. Robot model: [kuka_robot_descriptions](https://github.com/kroshu/kuka_robot_descriptions), Apache-2.0. We are not partners of KUKA.

@@ -1,1 +1,0 @@
-{"name":"GOOD_PLAN","steps":[{"move":"PTP","axes":[0,-90,90,0,90,0]},{"move":"PTP","xyz":[450,-250,360],"speed":40},{"move":"LIN","xyz":[450,-250,260],"speed":0.25},{"move":"LIN","xyz":[450,-250,360],"speed":0.5},{"move":"LIN","xyz":[450,100,360],"speed":0.5},{"move":"PTP","axes":[0,-90,90,0,90,0]}]}

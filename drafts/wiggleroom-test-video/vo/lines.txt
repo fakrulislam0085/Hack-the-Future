@@ -1,7 +1,0 @@
-The check says: this plan is safe.
-Then somebody moves the box. Just three centimetres.
-So we test it three hundred times, with the box a little wrong every time.
-Eighty-seven crash.
-It is safe, if the box stays within one and a half centimetres. So check the box first.
-Everyone can tell you if a plan is safe. We tell you how close it is to not being safe.
-Wiggle Room. | Run it every time the program changes.
